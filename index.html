@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S8ACKE — All Ground Falls to the Hollow</title>
+<meta name="description" content="S8ACKE — eighteen holes on chalk downland, shaped by the land rather than against it. Held quietly, by invitation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest:#0f2a20;
+    --forest-2:#173a2c;
+    --paper:#e7e0cf;
+    --paper-2:#ddd5c1;
+    --ink:#16150f;
+    --muted:#6f6a5c;
+    --gold:#b89d68;
+    --gold-d:#8c744a;
+    --cream:#f1ead8;
+    --line:rgba(22,21,15,.18);
+    --serif:'Marcellus', 'Times New Roman', serif;
+    --sans:'Manrope', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--forest);color:var(--ink);font-family:var(--sans);font-weight:400;-webkit-font-smoothing:antialiased;padding:0 clamp(0px,4vw,64px)}
+  a{color:inherit;text-decoration:none}
+  .frame{max-width:1440px;margin:0 auto;background:var(--paper);position:relative;overflow:hidden}
+  .grain{position:relative}
+  .grain::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4  0 0 0 0 .37  0 0 0 0 .3  0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+  .serif{font-family:var(--serif);font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:1.02}
+  .label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:500}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--cream);color:var(--ink);padding:14px 22px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;transition:background .3s,transform .3s}
+  .btn:hover{background:#fff;transform:translateY(-2px)}
+  .btn .arr{font-size:14px;line-height:1}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;display:flex;align-items:stretch;background:var(--forest);color:var(--cream);height:60px}
+  .frame{margin-top:clamp(0px,4vw,64px);margin-bottom:clamp(0px,4vw,64px);overflow:clip}
+  nav > *{display:flex;align-items:center;padding:0 22px;border-right:1px solid rgba(241,234,216,.12)}
+  nav .logo{gap:10px;font-family:var(--serif);letter-spacing:.32em;font-size:15px}
+  nav .next{color:rgba(241,234,216,.55)}
+  nav .next b{color:var(--cream);font-weight:500;margin-left:8px}
+  nav .links{flex:1;gap:28px;justify-content:center}
+  nav .links a{opacity:.85;transition:opacity .2s}
+  nav .links a:hover{opacity:1}
+  nav .cta{background:var(--cream);color:var(--ink);gap:10px;font-weight:600}
+  nav .cta:hover{background:#fff}
+  nav .contact{border-right:none}
+  .burger{display:none;background:none;border:0;color:var(--cream);font-size:22px;cursor:pointer;margin-left:auto}
+
+  /* HERO */
+  .hero{position:relative;height:min(92vh,820px);min-height:600px;overflow:hidden;color:var(--cream)}
+  .hero svg.scene{position:absolute;inset:0;width:100%;height:100%;transform:scale(1.06);animation:drift 30s ease-in-out infinite alternate}
+  @keyframes drift{to{transform:scale(1.12) translate(-1.5%,-1%)}}
+  .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,25,18,.15),rgba(10,25,18,0) 30%,rgba(10,25,18,.35) 100%)}
+  .hero h1{position:absolute;left:5%;bottom:10%;font-size:clamp(72px,13vw,190px);letter-spacing:-.01em}
+  .hero .card{position:absolute;right:5%;bottom:12%;width:min(340px,40%)}
+  .hero .card h3{font-family:var(--serif);font-size:18px;letter-spacing:.06em;border-bottom:1px solid rgba(241,234,216,.45);padding-bottom:10px;margin-bottom:10px;text-transform:uppercase}
+  .hero .card small{font-size:12px;opacity:.75}
+  .hero .card p{margin:28px 0 24px;font-size:15px;line-height:1.5;opacity:.95}
+  .target{position:absolute;right:26%;top:34%;width:130px;height:130px;transform:translate(50%,-50%)}
+  .target circle{animation:pulse 3.6s ease-out infinite;transform-origin:center}
+  @keyframes pulse{0%{opacity:.9}100%{opacity:.4}}
+
+  /* INTRO */
+  .intro{padding:120px 5% 90px;text-align:center;position:relative}
+  .intro h2{font-size:clamp(40px,5.2vw,72px);max-width:760px;margin:0 auto}
+  .intro p{max-width:440px;margin:44px auto 0;font-size:15px;line-height:1.55;color:#3c392f}
+  .tile{position:absolute;box-shadow:0 20px 40px -20px rgba(0,0,0,.35);overflow:hidden}
+  .tile svg{display:block;width:100%;height:100%}
+  .tile.a{left:6%;top:56%;width:15%;aspect-ratio:3/3.6}
+  .tile.b{right:6%;top:18%;width:15%;aspect-ratio:3/3.8}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);margin:110px 0 0;border-top:1px solid var(--line);padding-top:16px;text-align:left}
+  .stats div{padding:0 0 0 18px;border-left:1px solid var(--line)}
+  .stats div:first-child{border-left:none;padding-left:0}
+  .stats strong{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(36px,3.6vw,52px);letter-spacing:-.02em}
+  .stats span{display:block;margin-top:10px;color:var(--muted);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase}
+
+  /* RAIN */
+  .rain{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);min-height:700px}
+  .rain .left{padding:60px 5% 70px 10%;display:flex;flex-direction:column;justify-content:space-between}
+  .rain h2{font-size:clamp(38px,4vw,56px)}
+  .rain .left p{max-width:380px;margin-top:28px;font-size:15px;line-height:1.55;color:#3c392f}
+  .pager{display:flex;align-items:center;gap:16px;font-family:var(--serif);font-size:18px}
+  .pager em{font-style:normal;color:#a39d8a}
+  .pager .track{width:180px;height:12px;position:relative}
+  .rain .right{background:var(--gold);display:flex;align-items:center;justify-content:center;padding:60px 8%}
+  .rain .right svg{width:100%;max-width:420px;height:auto}
+  .draw{stroke-dasharray:900;stroke-dashoffset:900;transition:stroke-dashoffset 2.6s cubic-bezier(.6,.1,.2,1)}
+  .in .draw{stroke-dashoffset:0}
+
+  /* SPEED */
+  .speed{display:grid;grid-template-columns:.8fr 1.2fr;border-top:1px solid var(--line);padding:120px 5% 120px 10%;gap:4%;align-items:center;min-height:760px}
+  .speed h2{font-size:clamp(38px,4vw,56px)}
+  .speed .steps{position:relative;padding-left:22px;margin:30px 0 70px}
+  .speed .steps::before{content:"";position:absolute;left:-22px;top:4px;bottom:-60px;width:1px;background:var(--ink)}
+  .speed .dot{position:absolute;left:-26px;width:9px;height:9px;border-radius:50%;background:var(--ink)}
+  .speed .steps p{font-size:15px;line-height:1.55;color:#3c392f;max-width:330px;margin-left:-22px}
+  .metrics{display:grid;grid-template-columns:repeat(4,auto);gap:40px;border-top:1px solid var(--line);padding-top:24px;justify-content:start}
+  .metrics span{display:block;font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin-bottom:8px}
+  .metrics b{font-weight:400;font-size:20px}
+  .metrics small{font-size:11px;color:var(--muted)}
+  .metrics .off b,.metrics .off span{opacity:.35}
+  #contour{width:100%;height:auto}
+
+  /* HOLES */
+  .holes{position:relative;height:1500px;border-top:1px solid var(--line)}
+  .holes h2{text-align:center;font-size:clamp(38px,4.2vw,60px);padding-top:90px}
+  .holes svg.path{position:absolute;inset:0;width:100%;height:100%}
+  .pcard{position:absolute;background:#efe9da;padding:12px 12px 14px;width:min(260px,26%);box-shadow:0 18px 30px -18px rgba(0,0,0,.35),0 1px 0 rgba(0,0,0,.06);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .pcard:hover{transform:rotate(0) scale(1.04)!important;z-index:5}
+  .pcard .ph{aspect-ratio:4/3;position:relative;overflow:hidden}
+  .pcard .ph svg{width:100%;height:100%;display:block}
+  .pcard .no{position:absolute;top:6px;left:6px;background:#efe9da;font-size:10px;padding:3px 6px;z-index:2}
+  .pcard .meta{display:flex;justify-content:space-between;align-items:end;margin-top:22px}
+  .pcard .meta b{font-size:10px;letter-spacing:.16em;font-weight:600;display:block}
+  .pcard .meta small{font-size:10px;color:var(--muted)}
+  .pcard .meta i{font-family:var(--serif);font-style:normal;font-size:30px}
+  .yardage{position:absolute;left:26%;top:300px;width:min(300px,24%);background:#e9dfc4;border:1px solid #c9bb95;padding:12px;transform:rotate(-1deg);box-shadow:0 20px 30px -20px rgba(0,0,0,.35)}
+  .yardage svg{width:100%;display:block}
+  .holes .aside{position:absolute;right:8%;top:430px;width:260px;font-size:12.5px;line-height:1.55;color:#3c392f}
+  .holes .aside p+p{margin-top:14px}
+
+  /* FULL BLEEDS */
+  .bleed{position:relative;height:min(85vh,760px);min-height:520px;overflow:hidden;color:var(--cream);display:flex;align-items:center;justify-content:center;text-align:center}
+  .bleed > svg{position:absolute;inset:0;width:100%;height:100%}
+  .bleed .copy{position:relative;z-index:2;padding:0 6%}
+  .bleed h2{font-size:clamp(40px,5.4vw,76px);text-shadow:0 2px 30px rgba(0,0,0,.25)}
+  .bleed p{max-width:480px;margin:30px auto 0;font-size:15px;line-height:1.55;opacity:.95}
+  .evening{justify-content:flex-start;align-items:flex-end;text-align:left}
+  .evening .box{position:absolute;inset:6% 3%;border:1px solid rgba(241,234,216,.35);z-index:2;pointer-events:none}
+  .evening .copy{padding:0 6% 9%;width:100%}
+  .evening .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:40px;border-top:1px solid rgba(241,234,216,.3);padding-top:20px}
+  .evening .cols span{font-size:11px;opacity:.6}
+  .evening .cols h4{font-family:var(--serif);font-weight:400;text-transform:uppercase;font-size:20px;margin:8px 0 8px}
+  .evening .cols p{margin:0;font-size:13.5px;max-width:none}
+
+  /* FOOTER */
+  footer{background:var(--forest-2);color:var(--cream);text-align:center;padding:90px 5% 40px;position:relative}
+  footer svg{width:min(760px,100%);height:auto;display:block;margin:0 auto}
+  footer .word{font-family:var(--serif);font-size:clamp(56px,10vw,140px);letter-spacing:.2em;margin-top:-20px;padding-left:.2em}
+  footer .tag{font-size:12px;letter-spacing:.2em;opacity:.7;margin-top:6px}
+  footer .bar{display:flex;justify-content:space-between;align-items:center;margin-top:90px;padding-top:24px;border-top:1px solid rgba(241,234,216,.15);font-size:12px;opacity:.85;flex-wrap:wrap;gap:16px}
+  footer .bar nav{all:unset;display:flex;gap:28px}
+  footer .copy{font-size:11px;opacity:.45;margin-top:14px}
+
+  /* Reveal */
+  .rv{opacity:0;transform:translateY(30px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+
+  /* Responsive */
+  @media (max-width:1100px){
+    nav .next,nav .contact{display:none}
+    nav .links{gap:18px}
+  }
+  @media (max-width:860px){
+    nav .links,nav .cta{display:none}
+    .burger{display:block}
+    nav.open{flex-wrap:wrap;height:auto}
+    nav.open .links{display:flex;flex-direction:column;width:100%;padding:20px;gap:18px;order:3;border-right:0}
+    nav.open .cta{display:flex;width:100%;order:4;padding:18px 22px}
+    .hero h1{bottom:auto;top:18%}
+    .hero .card{left:5%;right:5%;width:auto;bottom:6%}
+    .target{display:none}
+    .tile{display:none}
+    .stats{grid-template-columns:1fr 1fr;gap:30px 0}
+    .stats div:nth-child(3){border-left:none;padding-left:0}
+    .rain,.speed{grid-template-columns:1fr}
+    .rain .left{padding:60px 6%;gap:60px}
+    .speed{padding:80px 6%}
+    .metrics{grid-template-columns:repeat(2,auto)}
+    .holes{height:auto;padding-bottom:60px}
+    .holes svg.path{display:none}
+    .holes .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:40px 6% 0}
+    .pcard,.yardage,.holes .aside{position:static;width:auto;transform:none!important}
+    .yardage{grid-column:1/-1}
+    .holes .aside{grid-column:1/-1}
+    .evening .cols{grid-template-columns:1fr;gap:18px}
+    footer .bar{justify-content:center}
+  }
+</style>
+</head>
+<body>
+<div class="frame">
+
+<!-- NAV -->
+<nav id="nav" class="label">
+  <a href="#top" class="logo">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width=".8"><circle cx="10" cy="10" r="9"/><circle cx="10.5" cy="10.5" r="6"/><circle cx="11" cy="11" r="3"/></svg>
+    S8ACKE
+  </a>
+  <span class="next">Next introductions <b>Autumn 2027</b></span>
+  <div class="links">
+    <a href="#land">The Land</a>
+    <a href="#green">Reading the Green</a>
+    <a href="#course">The Course</a>
+    <a href="#clubhouse">Clubhouse</a>
+  </div>
+  <a href="#contact" class="cta"><span class="arr">↳</span> Request an introduction</a>
+  <a href="#contact" class="contact">Contact</a>
+  <button class="burger" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <svg class="scene" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="g-grass" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#6f8a3a"/><stop offset=".45" stop-color="#5d7a2f"/><stop offset="1" stop-color="#4a6a26"/>
+      </linearGradient>
+      <radialGradient id="g-sun" cx=".25" cy=".55" r=".6"><stop offset="0" stop-color="#d9b250" stop-opacity=".55"/><stop offset="1" stop-color="#d9b250" stop-opacity="0"/></radialGradient>
+      <linearGradient id="g-lake" x1="0" y1="0" x2=".3" y2="1">
+        <stop offset="0" stop-color="#3f6f73"/><stop offset=".5" stop-color="#1f4a52"/><stop offset="1" stop-color="#2d6a66"/>
+      </linearGradient>
+      <pattern id="stripes" width="80" height="80" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+        <rect width="40" height="80" fill="#fff" opacity=".045"/>
+      </pattern>
+      <filter id="blur6"><feGaussianBlur stdDeviation="6"/></filter>
+      <filter id="blur20"><feGaussianBlur stdDeviation="20"/></filter>
+      <filter id="rough"><feTurbulence baseFrequency=".9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="10"/></filter>
+    </defs>
+    <rect width="1440" height="800" fill="url(#g-grass)"/>
+    <rect width="1440" height="800" fill="url(#stripes)"/>
+    <rect width="1440" height="800" fill="url(#g-sun)"/>
+    <!-- shadows of trees -->
+    <g fill="#2f4a1c" opacity=".45" filter="url(#blur20)">
+      <ellipse cx="480" cy="790" rx="260" ry="90"/><ellipse cx="900" cy="740" rx="160" ry="60"/><ellipse cx="1200" cy="560" rx="110" ry="50"/>
+    </g>
+    <!-- top tree line -->
+    <g fill="#2c4220" filter="url(#blur6)">
+      <ellipse cx="80" cy="0" rx="140" ry="40"/><ellipse cx="700" cy="-10" rx="260" ry="34"/><ellipse cx="1300" cy="10" rx="180" ry="44"/>
+    </g>
+    <!-- bunker top -->
+    <path d="M380 22 q40 -12 90 0 q30 10 -10 24 q-60 14 -90 -4 q-14 -12 10 -20z" fill="#e8e3d1"/>
+    <path d="M650 10 q60 -10 120 4 q10 8 -20 12 q-70 6 -100 -6z" fill="#e8e3d1" opacity=".9"/>
+    <!-- sand/gold rim -->
+    <path d="M330 300 C 300 420 380 520 520 560 C 640 600 820 590 930 520 C 1010 470 1080 420 1160 400 C 1260 380 1270 300 1220 260 C 1150 210 1010 240 940 220 C 860 200 780 150 700 160 C 580 175 600 230 470 240 C 380 248 350 260 330 300 Z"
+      fill="none" stroke="#c99a3a" stroke-width="46" opacity=".75" filter="url(#blur6)"/>
+    <!-- lake -->
+    <path d="M330 300 C 300 420 380 520 520 560 C 640 600 820 590 930 520 C 1010 470 1080 420 1160 400 C 1260 380 1270 300 1220 260 C 1150 210 1010 240 940 220 C 860 200 780 150 700 160 C 580 175 600 230 470 240 C 380 248 350 260 330 300 Z" fill="url(#g-lake)"/>
+    <path d="M420 330 C 520 300 700 320 880 300" stroke="#9fc6c0" stroke-width="2" opacity=".18" fill="none"/>
+    <path d="M460 420 C 600 400 760 430 940 380" stroke="#9fc6c0" stroke-width="2" opacity=".14" fill="none"/>
+    <!-- reeds -->
+    <g fill="#c8a36a" filter="url(#rough)">
+      <ellipse cx="640" cy="215" rx="38" ry="16"/><ellipse cx="400" cy="345" rx="42" ry="22" transform="rotate(-30 400 345)"/><ellipse cx="1060" cy="165" rx="70" ry="10"/>
+    </g>
+    <!-- green -->
+    <ellipse cx="1290" cy="420" rx="120" ry="78" fill="#7d9a45"/>
+    <ellipse cx="1290" cy="420" rx="120" ry="78" fill="none" stroke="#a8bf6b" stroke-width="2" opacity=".5"/>
+    <!-- path -->
+    <path d="M1370 120 C 1320 200 1300 260 1350 320" stroke="#b8b5a2" stroke-width="10" fill="none" opacity=".6"/>
+    <!-- yardage arc -->
+    <path d="M0 390 C 260 230 540 200 720 250 S 1000 360 1090 420" fill="none" stroke="#f1ead8" stroke-width="1.4" stroke-dasharray="4 5" opacity=".85"/>
+    <g fill="#f1ead8" font-family="Manrope" font-size="12" letter-spacing="1" opacity=".9">
+      <text x="520" y="232">100</text><line x1="532" y1="244" x2="532" y2="256" stroke="#f1ead8"/>
+      <text x="760" y="248">200</text><line x1="770" y1="262" x2="770" y2="272" stroke="#f1ead8"/>
+      <text x="962" y="318">300</text><line x1="972" y1="332" x2="972" y2="342" stroke="#f1ead8"/>
+    </g>
+  </svg>
+  <div class="shade"></div>
+  <svg class="target" viewBox="0 0 130 130" fill="none" stroke="#f1ead8">
+    <circle cx="65" cy="65" r="62" stroke-width=".6" opacity=".6"/><circle cx="67" cy="66" r="50" stroke-width=".6"/><circle cx="69" cy="67" r="38" stroke-width=".7"/>
+    <circle cx="71" cy="68" r="26" stroke-width=".8"/><circle cx="72" cy="69" r="14" stroke-width="1"/><circle cx="72" cy="69" r="5" fill="#f1ead8"/>
+  </svg>
+  <h1 class="serif rv">The Fall</h1>
+  <div class="card rv">
+    <h3>The 18th Green</h3>
+    <small>Par 4 · 412 yards · falls 24 m</small>
+    <p>Eighteen holes on 412 acres of chalk downland, shaped by the land rather than against it. Held quietly, by invitation.</p>
+    <a href="#land" class="btn"><span class="arr">↳</span> Walk the land</a>
+  </div>
+</header>
+
+<!-- INTRO -->
+<section class="intro grain" id="land">
+  <div class="tile a rv">
+    <svg viewBox="0 0 300 360" preserveAspectRatio="xMidYMid slice">
+      <defs><linearGradient id="t1s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cbd0c4"/><stop offset="1" stop-color="#e3d9bf"/></linearGradient></defs>
+      <rect width="300" height="360" fill="url(#t1s)"/>
+      <path d="M0 90 Q80 50 160 80 T300 70 V360 H0Z" fill="#9aa27a"/>
+      <path d="M0 130 Q100 100 200 120 T300 110 V360 H0Z" fill="#7d8b52"/>
+      <path d="M0 170 Q120 150 300 190 V360 H0Z" fill="#6f8a3a"/>
+      <g fill="#344a22"><circle cx="40" cy="150" r="22"/><circle cx="70" cy="140" r="18"/><circle cx="210" cy="160" r="20"/><circle cx="110" cy="210" r="26"/><circle cx="80" cy="230" r="20"/></g>
+      <path d="M120 260 q50 -30 110 -10 q40 20 0 50 q-60 30 -100 10 q-30 -20 -10 -50z" fill="#3e6b70"/>
+      <path d="M0 300 Q150 280 300 330 V360 H0Z" fill="#88a454"/>
+    </svg>
+  </div>
+  <div class="tile b rv">
+    <svg viewBox="0 0 300 380" preserveAspectRatio="xMidYMid slice">
+      <defs><linearGradient id="t2s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fa9c4"/><stop offset=".55" stop-color="#e8c9a6"/><stop offset=".7" stop-color="#f0b98a"/></linearGradient></defs>
+      <rect width="300" height="380" fill="url(#t2s)"/>
+      <rect x="40" y="215" width="200" height="45" fill="#efe1cc"/><path d="M30 218 L140 196 L250 218Z" fill="#b3705a"/>
+      <rect x="170" y="200" width="70" height="60" fill="#f3e6d2"/><path d="M162 204 L205 186 L248 204Z" fill="#a8654f"/>
+      <g fill="#2f4022"><circle cx="20" cy="240" r="22"/><rect x="262" y="150" width="3" height="100"/><circle cx="264" cy="148" r="14"/><circle cx="290" cy="245" r="18"/></g>
+      <rect y="262" width="300" height="70" fill="#6d7d72"/>
+      <g fill="#efe1cc" opacity=".35"><rect x="40" y="266" width="200" height="20"/></g>
+      <rect y="320" width="300" height="60" fill="#5d7a2f"/>
+    </svg>
+  </div>
+  <h2 class="serif rv">S8ACKE was never built<br>it was found</h2>
+  <p class="rv">Eighteen holes read from a fold of chalk downland, each one leaning, quietly, toward the same low place. Nothing here was made that the land had not already begun.</p>
+  <div class="stats rv">
+    <div><strong data-count="1911">0</strong><span>First round played</span></div>
+    <div><strong data-count="412">0</strong><span>Acres of chalk downland</span></div>
+    <div><strong data-count="18">0</strong><span>Holes · Par 72</span></div>
+    <div><strong>51° N</strong><span>Ashcombe Downs, Wiltshire</span></div>
+  </div>
+</section>
+
+<!-- RAIN -->
+<section class="rain grain">
+  <div class="left">
+    <div class="rv">
+      <h2 class="serif">Ten thousand<br>years of rain</h2>
+      <p>Water found the weakness in the chalk long before we did. Every fairway follows the line it cut — down from the back of the estate to the hollow where the 18th now waits.</p>
+    </div>
+    <div class="pager">02 <em>/ 04</em>
+      <svg class="track" viewBox="0 0 180 12"><line x1="0" y1="6" x2="56" y2="6" stroke="#16150f"/><circle cx="56" cy="6" r="3" fill="#16150f"/><line x1="60" y1="6" x2="166" y2="6" stroke="#16150f" stroke-dasharray="2 3" opacity=".5"/><line x1="112" y1="2" x2="112" y2="10" stroke="#16150f" opacity=".5"/><circle cx="172" cy="6" r="5" fill="none" stroke="#16150f" opacity=".6"/><circle cx="172" cy="6" r="2" fill="none" stroke="#16150f" opacity=".6"/></svg>
+    </div>
+  </div>
+  <div class="right" id="chart">
+    <svg viewBox="0 0 340 420" font-family="Manrope" fill="#2a2416">
+      <text x="0" y="10" font-size="7" letter-spacing="1" font-weight="600">SECTION A–A′ · THE 18TH, NORTH TO SOUTH</text>
+      <text x="340" y="10" font-size="7" letter-spacing="1" text-anchor="end" opacity=".6">VERTICAL SCALE ×10</text>
+      <line x1="0" y1="18" x2="340" y2="18" stroke="#2a2416" stroke-width=".5" opacity=".4"/>
+      <text x="10" y="52" font-size="6">M</text>
+      <g font-size="6.5" opacity=".8">
+        <text x="5" y="72">145</text><text x="5" y="112">140</text><text x="5" y="152">135</text><text x="5" y="192">130</text><text x="5" y="232">125</text><text x="5" y="272">120</text><text x="5" y="312">115</text>
+      </g>
+      <line x1="28" y1="60" x2="28" y2="330" stroke="#2a2416" stroke-width=".5"/>
+      <line x1="28" y1="330" x2="310" y2="330" stroke="#2a2416" stroke-width=".5"/>
+      <!-- lower chalk -->
+      <path d="M28 165 C 90 170 140 200 160 260 C 170 300 180 330 180 330 H28Z" fill="#a08a5e"/>
+      <path d="M250 330 L310 290 V330Z" fill="#a08a5e"/>
+      <!-- upper chalk -->
+      <path d="M28 92 C 100 92 150 120 180 230 C 188 270 190 290 200 290 C 240 270 280 245 310 222 V290 L250 330 H180 C 180 330 170 300 160 260 C 140 200 90 170 28 165Z" fill="#d6c095"/>
+      <path d="M28 158 C 90 162 140 196 165 270 L 180 330" fill="none" stroke="#3b3020" stroke-width="1.2" stroke-dasharray="1 4" stroke-linecap="round"/>
+      <path d="M250 330 L310 290" fill="none" stroke="#3b3020" stroke-width="1.2" stroke-dasharray="1 4" stroke-linecap="round"/>
+      <!-- turf -->
+      <path class="draw" d="M28 92 C 100 92 150 120 180 230 C 188 270 190 290 200 290 C 240 270 280 245 310 222" fill="none" stroke="#2a2416" stroke-width="5" opacity=".55"/>
+      <path class="draw" d="M28 92 C 100 92 150 120 180 230 C 188 270 190 290 200 290 C 240 270 280 245 310 222" fill="none" stroke="#1a160e" stroke-width="1.2"/>
+      <circle cx="28" cy="92" r="3"/><circle cx="198" cy="289" r="3" fill="none" stroke="#1a160e" stroke-width="1.5"/>
+      <text x="42" y="82" font-size="7" letter-spacing=".8" font-weight="600">THE BACK OF THE ESTATE · 142.6 M</text>
+      <text x="150" y="314" font-size="7" letter-spacing=".8" font-weight="600">THE HOLLOW · 118.4 M</text>
+      <line x1="28" y1="92" x2="330" y2="92" stroke="#2a2416" stroke-width=".4"/>
+      <line x1="200" y1="289" x2="330" y2="289" stroke="#2a2416" stroke-width=".4"/>
+      <line x1="326" y1="92" x2="326" y2="289" stroke="#2a2416" stroke-width=".6"/>
+      <text transform="translate(316 175) rotate(-90)" font-size="7" text-anchor="middle">24.2 m fall</text>
+      <line x1="0" y1="350" x2="340" y2="350" stroke="#2a2416" stroke-width=".5" opacity=".4"/>
+      <g font-size="6.5" letter-spacing=".8" font-weight="600">
+        <rect x="0" y="364" width="14" height="7" fill="#6e5d3d"/><text x="22" y="370">TURF AND TOPSOIL · 0.3 M</text>
+        <rect x="180" y="364" width="14" height="7" fill="#d6c095"/><text x="202" y="370">UPPER CHALK</text>
+        <text x="0" y="388" font-size="10" letter-spacing="2">··</text><text x="22" y="386">FLINT BAND</text>
+        <rect x="180" y="380" width="14" height="7" fill="#a08a5e"/><text x="202" y="386">LOWER CHALK</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- SPEED -->
+<section class="speed grain" id="green">
+  <div class="rv">
+    <h2 class="serif">The Speed</h2>
+    <div class="steps">
+      <span class="dot" style="top:4px;opacity:.9"></span>
+      <span class="dot" style="top:60px;opacity:.9"></span>
+      <span class="dot" style="top:130px;width:11px;height:11px;left:-27px"></span>
+      <span class="dot" style="top:200px;opacity:.3;width:6px;height:6px;left:-25px"></span>
+      <p>The slope steepens toward the hollow, from under two per cent at the fringe to three and a half beside the hole. The ball gathers pace as it falls.</p>
+    </div>
+    <div class="metrics">
+      <div><span>Fall</span><b data-to="5.6" data-dec="1">0</b> <small>m</small></div>
+      <div><span>Slope</span><b data-to="1.7" data-dec="1">0</b> <small>%</small></div>
+      <div class="off"><span>Distance</span><b data-to="0">0</b> <small>ft</small></div>
+      <div class="off"><span>Break</span><b data-to="0">0</b> <small>in</small></div>
+    </div>
+  </div>
+  <svg id="contour" viewBox="0 0 620 520" aria-hidden="true"></svg>
+</section>
+
+<!-- HOLES -->
+<section class="holes grain" id="course">
+  <h2 class="serif rv">Eighteen holes<br>four you will remember</h2>
+  <svg class="path" viewBox="0 0 1440 1500" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M1260 260 C 1280 340 1150 380 900 400 C 700 415 560 420 520 470 C 480 520 560 620 560 720 C 560 830 680 860 760 920 C 830 980 860 1050 880 1120"
+      fill="none" stroke="#6f6a5c" stroke-width="1.2" opacity=".7"/>
+    <g fill="#6f6a5c" opacity=".55" font-family="Manrope" font-size="10">
+      <text x="1000" y="388">100</text><text x="640" y="430">200</text><text x="528" y="760">300</text><text x="780" y="960">400</text>
+    </g>
+    <g fill="#8a8473" opacity=".5">
+      <ellipse cx="1220" cy="350" rx="5" ry="3"/><ellipse cx="1180" cy="360" rx="5" ry="3"/><ellipse cx="1080" cy="385" rx="5" ry="3"/><ellipse cx="960" cy="402" rx="5" ry="3"/><ellipse cx="820" cy="412" rx="5" ry="3"/><ellipse cx="700" cy="420" rx="5" ry="3"/><ellipse cx="560" cy="450" rx="5" ry="3"/><ellipse cx="516" cy="540" rx="5" ry="3"/><ellipse cx="548" cy="640" rx="5" ry="3"/><ellipse cx="572" cy="800" rx="5" ry="3"/><ellipse cx="660" cy="860" rx="5" ry="3"/><ellipse cx="800" cy="960" rx="5" ry="3"/><ellipse cx="850" cy="1040" rx="5" ry="3"/>
+    </g>
+    <!-- golfer -->
+    <g transform="translate(880 1120)" fill="none" stroke="#2a2416" stroke-width="1.4">
+      <ellipse cx="0" cy="118" rx="34" ry="6" fill="#2a2416" opacity=".12" stroke="none"/>
+      <circle cx="0" cy="-8" r="9" fill="#efe9da"/><path d="M-10 -14 h20 l-4 -6 h-12z" fill="#efe9da"/>
+      <path d="M-14 6 h28 l4 44 h-36z" fill="#efe9da"/>
+      <path d="M-10 50 l-2 64 M10 50 l2 64"/><path d="M-12 50 h24 l2 30 h-28z" fill="#efe9da"/>
+      <path d="M-14 114 h-8 M14 114 h8" stroke-width="3"/><path d="M14 12 l14 30 l-6 2" />
+    </g>
+  </svg>
+
+  <div class="grid">
+    <div class="pcard rv" style="left:6%;top:290px;transform:rotate(-3deg)">
+      <div class="ph"><span class="no">No. 03</span>
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#5e7c34"/><rect width="400" height="300" fill="url(#stripes)"/><path d="M110 120 q90 -60 190 -10 q40 40 -30 90 q-90 40 -160 0 q-40 -40 0 -80z" fill="#c99a3a" opacity=".6"/><path d="M120 128 q80 -50 170 -8 q30 34 -30 76 q-80 34 -140 0 q-30 -34 0 -68z" fill="#24535a"/><path d="M0 0 h400 v40 q-200 30 -400 0z" fill="#2c4220"/></svg>
+      </div>
+      <div class="meta"><div><b>THE SPRING</b><small>188 yds · SI 17 · P3</small></div><i>3</i></div>
+    </div>
+
+    <div class="yardage rv">
+      <svg viewBox="0 0 280 340" font-family="Marcellus" fill="none" stroke="#5b513a">
+        <rect x="6" y="6" width="268" height="328" stroke-width=".8"/>
+        <text x="140" y="30" font-size="9" fill="#5b513a" stroke="none" text-anchor="middle" letter-spacing="2">THE 18TH · THE HOLLOW</text>
+        <ellipse cx="150" cy="70" rx="34" ry="22" stroke-width="1"/><ellipse cx="150" cy="70" rx="24" ry="14" stroke-width=".6"/>
+        <line x1="148" y1="74" x2="148" y2="56"/><path d="M148 56 l12 4 l-12 4z" fill="#2a2416" stroke="none"/>
+        <path d="M145 95 C 110 140 190 170 150 210 C 110 250 130 290 140 310" stroke-width="30" stroke="#a79d82" stroke-linecap="round" opacity=".55"/>
+        <path d="M145 95 C 110 140 190 170 150 210 C 110 250 130 290 140 310" stroke-width="1" stroke-dasharray="3 4"/>
+        <g stroke-width=".8"><circle cx="60" cy="100" r="9"/><circle cx="40" cy="140" r="8"/><circle cx="66" cy="160" r="9"/><circle cx="210" cy="150" r="9"/><circle cx="230" cy="190" r="8"/><circle cx="60" cy="250" r="9"/><circle cx="214" cy="260" r="9"/><circle cx="90" cy="210" r="7"/></g>
+        <rect x="128" y="308" width="24" height="10" stroke-width=".8"/>
+        <path d="M30 318 h60 M30 314 v8 M90 314 v8" stroke-width=".7"/>
+        <path d="M250 40 v24 M246 46 l4 -6 l4 6" stroke-width=".7"/>
+      </svg>
+    </div>
+
+    <div class="pcard rv" style="left:18%;top:690px;transform:rotate(-1.5deg)">
+      <div class="ph"><span class="no">No. 07</span>
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#a9b6a8"/><path d="M0 70 q200 -30 400 0 v230 h-400z" fill="#2d4127"/><path d="M150 300 L190 80 L230 80 L320 300Z" fill="#7fa04a"/><path d="M160 300 L193 90 L205 90 L230 300Z" fill="#91b05b"/><ellipse cx="120" cy="230" rx="40" ry="12" fill="#e8e3d1"/><ellipse cx="300" cy="170" rx="28" ry="9" fill="#e8e3d1"/></svg>
+      </div>
+      <div class="meta"><div><b>LONG ACRE</b><small>548 yds · SI 3 · P5</small></div><i>7</i></div>
+    </div>
+
+    <div class="pcard rv" style="right:12%;top:840px;transform:rotate(2deg)">
+      <div class="ph"><span class="no">No. 12</span>
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#1f2c1c"/><g fill="#2d3c22"><rect x="20" y="0" width="14" height="230"/><rect x="90" y="0" width="10" height="220"/><rect x="300" y="0" width="16" height="230"/><rect x="360" y="0" width="12" height="225"/></g><rect x="160" y="140" width="80" height="80" fill="#b3a46f" opacity=".5"/><path d="M0 220 q200 -20 400 0 v80 h-400z" fill="#5f7c35"/><line x1="230" y1="170" x2="230" y2="220" stroke="#ddd" stroke-width="2"/><path d="M230 170 l14 5 l-14 5z" fill="#c0392b"/></svg>
+      </div>
+      <div class="meta"><div><b>PINEWOOD</b><small>396 yds · SI 8 · P4</small></div><i>12</i></div>
+    </div>
+
+    <div class="pcard rv" style="left:9%;top:1110px;transform:rotate(-2deg)">
+      <div class="ph"><span class="no">No. 18</span>
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#bfc7c8"/><path d="M0 80 q200 -20 400 0 v220 h-400z" fill="#5d7a2f"/><g fill="#2c4220"><circle cx="60" cy="90" r="30"/><circle cx="140" cy="80" r="24"/><circle cx="330" cy="90" r="30"/></g><path d="M240 160 q80 -10 140 30 q10 60 -60 70 q-80 0 -80 -50z" fill="#3a6a6c"/><ellipse cx="160" cy="200" rx="70" ry="30" fill="#82a34d"/><ellipse cx="80" cy="250" rx="30" ry="10" fill="#e8e3d1"/></svg>
+      </div>
+      <div class="meta"><div><b>THE HOLLOW</b><small>412 yds · SI 2 · P4</small></div><i>18</i></div>
+    </div>
+
+    <div class="aside rv">
+      <p>Every hole at S8ACKE follows the fall of the land. Nothing was cut into the hill; the fairways simply lie where the ground lets them.</p>
+      <p>These four are where it shows most — kept in the yardage book the way the members keep them, worn at the corners from being read on the walk.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GOLD LIGHT -->
+<section class="bleed" id="clubhouse">
+  <svg viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e7c8"/><stop offset=".35" stop-color="#f1c27a"/><stop offset=".55" stop-color="#9a7a3c"/></linearGradient>
+      <radialGradient id="sun1" cx=".5" cy=".3" r=".35"><stop offset="0" stop-color="#fff6d8"/><stop offset=".25" stop-color="#ffd98a" stop-opacity=".8"/><stop offset="1" stop-color="#ffcf70" stop-opacity="0"/></radialGradient>
+      <linearGradient id="fw1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a8a3a"/><stop offset="1" stop-color="#2f4a1c"/></linearGradient>
+    </defs>
+    <rect width="1440" height="760" fill="url(#sky1)"/>
+    <path d="M0 0 H560 C 600 120 640 200 660 230 L 0 520Z" fill="#1d2a17"/>
+    <path d="M1440 0 H880 C 830 120 800 200 780 230 L 1440 560Z" fill="#1d2a17"/>
+    <g fill="#243420"><circle cx="520" cy="120" r="70"/><circle cx="420" cy="60" r="90"/><circle cx="930" cy="110" r="70"/><circle cx="1040" cy="70" r="100"/><circle cx="600" cy="200" r="40"/><circle cx="840" cy="200" r="44"/></g>
+    <path d="M0 520 L660 230 H780 L1440 560 V760 H0Z" fill="url(#fw1)"/>
+    <path d="M520 760 L690 232 H750 L980 760Z" fill="#6f8a3a" opacity=".55"/>
+    <path d="M0 540 L540 300 L600 300 L180 760 H0Z" fill="#d7d2c0" opacity=".35"/>
+    <path d="M1440 580 L880 300 L840 300 L1260 760 H1440Z" fill="#d7d2c0" opacity=".3"/>
+    <rect width="1440" height="760" fill="url(#sun1)"/>
+    <rect width="1440" height="760" fill="#000" opacity=".12"/>
+  </svg>
+  <div class="copy rv"><h2 class="serif">After the round,<br>the light goes gold</h2></div>
+</section>
+
+<!-- EVENING -->
+<section class="bleed evening">
+  <svg viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="candle" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd68a" stop-opacity=".9"/><stop offset=".3" stop-color="#f0a040" stop-opacity=".35"/><stop offset="1" stop-color="#f0a040" stop-opacity="0"/></radialGradient>
+      <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1c12"/><stop offset="1" stop-color="#140c07"/></linearGradient>
+    </defs>
+    <rect width="1440" height="760" fill="url(#wood)"/>
+    <g stroke="#3a2618" stroke-width="18"><line x1="0" y1="40" x2="1440" y2="40"/><line x1="0" y1="120" x2="1440" y2="120"/><line x1="300" y1="0" x2="300" y2="140"/><line x1="720" y1="0" x2="720" y2="140"/><line x1="1140" y1="0" x2="1140" y2="140"/></g>
+    <g fill="#3b2a1a" stroke="#6b5232" stroke-width="3"><rect x="140" y="220" width="110" height="140"/><rect x="290" y="250" width="80" height="100"/><rect x="1230" y="240" width="90" height="110"/></g>
+    <g fill="#1c3a3a" opacity=".8"><rect x="940" y="200" width="60" height="220"/><rect x="1020" y="200" width="60" height="220"/><rect x="1100" y="200" width="60" height="220"/></g>
+    <path d="M300 760 L620 420 H900 L1240 760Z" fill="#4a2e1c"/>
+    <path d="M520 760 L700 420 H820 L960 760Z" fill="#cdbfa6" opacity=".8"/>
+    <g fill="#24402e"><path d="M1000 760 L900 470 h40 l110 290z"/><path d="M1120 760 L960 500 h40 l170 260z"/><path d="M1240 760 L1010 520 h40 l230 240z"/></g>
+    <g fill="#f4ead2"><rect x="610" y="330" width="5" height="90"/><rect x="640" y="320" width="5" height="100"/><rect x="670" y="330" width="5" height="90"/><rect x="820" y="340" width="5" height="80"/><rect x="845" y="330" width="5" height="90"/><rect x="870" y="340" width="5" height="80"/></g>
+    <g fill="url(#candle)"><circle cx="612" cy="325" r="40"/><circle cx="642" cy="314" r="44"/><circle cx="672" cy="325" r="40"/><circle cx="822" cy="335" r="36"/><circle cx="847" cy="324" r="40"/><circle cx="872" cy="335" r="36"/><circle cx="740" cy="380" r="260" opacity=".5"/></g>
+    <rect width="1440" height="760" fill="#000" opacity=".25"/>
+    <rect y="400" width="1440" height="360" fill="url(#wood)" opacity=".55"/>
+  </svg>
+  <div class="box"></div>
+  <div class="copy rv">
+    <h2 class="serif">An evening<br>at the club</h2>
+    <div class="cols">
+      <div><span>01</span><h4>The Long Room</h4><p>Dinner from seven, beneath the original beams.</p></div>
+      <div><span>02</span><h4>Upstairs</h4><p>Twelve rooms above the 18th, and the first tee at dawn.</p></div>
+      <div><span>03</span><h4>The Members' Room</h4><p>A fire laid from October, the round re-played by it.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LAST LIGHT -->
+<section class="bleed" id="contact">
+  <svg viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f7fc4"/><stop offset=".6" stop-color="#a8c7e2"/></linearGradient>
+      <linearGradient id="field" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5e7a2c"/><stop offset="1" stop-color="#2b3c16"/></linearGradient>
+    </defs>
+    <rect width="1440" height="760" fill="url(#sky2)"/>
+    <rect x="640" y="380" width="220" height="100" fill="#c9a77a"/><path d="M630 385 L750 340 L870 385Z" fill="#8a6a4a"/>
+    <g fill="#24361a"><circle cx="160" cy="400" r="70"/><circle cx="260" cy="420" r="60"/><circle cx="60" cy="430" r="50"/><circle cx="560" cy="410" r="40"/><circle cx="960" cy="400" r="80"/><circle cx="1100" cy="430" r="44"/><circle cx="1360" cy="420" r="60"/></g>
+    <g fill="#1d2c14"><circle cx="1330" cy="80" r="110"/><circle cx="1240" cy="40" r="80"/><circle cx="1410" cy="200" r="70"/></g>
+    <path d="M0 470 Q720 440 1440 470 V760 H0Z" fill="url(#field)"/>
+    <path d="M0 600 Q500 560 900 640 T1440 620 V760 H0Z" fill="#1c2a10" opacity=".55"/>
+    <rect width="1440" height="760" fill="#000" opacity=".18"/>
+  </svg>
+  <div class="copy rv">
+    <h2 class="serif">Leave when the last light<br>has gone from the green</h2>
+    <p>The clubhouse has stood at the head of the 18th for more than a century. Dinner, a room upstairs, the round re-played by the fire — and the first tee at dawn.</p>
+    <p style="margin-top:34px"><a href="mailto:introductions@s8acke.com" class="btn"><span class="arr">↳</span> Request an introduction</a></p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <svg viewBox="0 0 760 260" fill="none" stroke="#f1ead8" font-family="Manrope">
+    <line x1="296" y1="10" x2="296" y2="200" stroke-width=".6" opacity=".6"/>
+    <text x="296" y="10" font-size="8" fill="#f1ead8" stroke="none" text-anchor="middle" letter-spacing="1.5" opacity=".9">THE HOLLOW</text>
+    <text x="268" y="24" font-size="7.5" fill="#f1ead8" stroke="none" text-anchor="middle" letter-spacing="1.5" opacity=".6">118.4 M · LOWEST POINT</text>
+    <path d="M296 200 C 380 110 470 80 560 82 S 700 110 740 140" stroke-dasharray="3 4" stroke-width=".8" opacity=".75"/>
+    <g fill="#f1ead8" stroke="none" font-size="8" opacity=".75"><text x="350" y="138">100</text><text x="476" y="76">200</text><text x="590" y="94">300</text><text x="640" y="150" letter-spacing="1.2">THE 18TH · 412 YARDS</text></g>
+    <g stroke-width=".8"><circle cx="296" cy="200" r="54" opacity=".5"/><circle cx="298" cy="201" r="40" opacity=".7"/><circle cx="300" cy="202" r="26"/><circle cx="301" cy="203" r="12"/><circle cx="301" cy="203" r="4" fill="#f1ead8"/></g>
+  </svg>
+  <div class="word">S8ACKE</div>
+  <div class="tag">ALL GROUND FALLS TO THE HOLLOW</div>
+  <div class="bar">
+    <span>Ashcombe Downs, Wiltshire</span>
+    <nav><a href="#land">The Land</a><a href="#course">The Course</a><a href="#clubhouse">Clubhouse</a><a href="#contact">Membership</a><a href="privacy.html">Privacy Policy</a><a href="#" data-cookie-settings>Cookie Settings</a></nav>
+    <a href="#top">Back to the tee ↑</a>
+  </div>
+  <div class="copy">© 2026 S8ACKE. All rights reserved.</div>
+</footer>
+
+</div>
+
+<script>
+/* Contour map (generated) */
+(function(){
+  const svg=document.getElementById('contour'), NS='http://www.w3.org/2000/svg';
+  const cx=330,cy=300;
+  // seeded noise
+  let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+  const ph=[r()*6,r()*6,r()*6,r()*6];
+  const ring=(k,rx,ry,ox,oy,amp)=>{
+    let d='';
+    for(let i=0;i<=72;i++){
+      const a=i/72*Math.PI*2;
+      const n=1+amp*(Math.sin(a*3+ph[0]+k*.07)*.5+Math.sin(a*5+ph[1]-k*.05)*.3+Math.sin(a*2+ph[2])*.4);
+      const x=cx+ox+Math.cos(a)*rx*n, y=cy+oy+Math.sin(a)*ry*n;
+      d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
+    }
+    return d+'Z';
+  };
+  const g=document.createElementNS(NS,'g');g.setAttribute('fill','none');
+  for(let k=0;k<70;k++){
+    const p=document.createElementNS(NS,'path');
+    const t=k/70;
+    p.setAttribute('d',ring(k,30+t*290,18+t*170,(1-t)*30,(1-t)*10 - t*20,.06+t*.08));
+    p.setAttribute('stroke','#6f7466');p.setAttribute('stroke-width',k%5===0?.9:.45);
+    p.setAttribute('opacity',(0.85-t*.55).toFixed(2));
+    g.appendChild(p);
+  }
+  svg.appendChild(g);
+  // green outline
+  const green=document.createElementNS(NS,'path');
+  green.setAttribute('d','M220 300 C 210 250 300 225 380 235 C 450 245 470 290 450 320 C 420 360 330 370 270 355 C 235 345 225 330 220 300Z');
+  green.setAttribute('fill','rgba(231,224,207,.55)');green.setAttribute('stroke','#2a2416');green.setAttribute('stroke-width','1.4');
+  svg.appendChild(green);
+  // trees
+  const tg=document.createElementNS(NS,'g');tg.setAttribute('fill','#e7e0cf');tg.setAttribute('stroke','#6f7466');tg.setAttribute('stroke-width','.7');
+  for(let i=0;i<46;i++){
+    const x=90+r()*440, y=40+r()*70 - Math.sin((x-90)/440*Math.PI)*12, s2=10+r()*10;
+    const c=document.createElementNS(NS,'path');
+    c.setAttribute('d',`M${x} ${y+s2} v8 M${x-s2*.7} ${y+s2*.6} q-2 -${s2} ${s2*.7} -${s2*1.2} q${s2*.9} ${s2*.2} ${s2*.7} ${s2*1.2} q-${s2*.7} ${s2*.4} -${s2*1.4} 0z`);
+    tg.appendChild(c);
+  }
+  svg.appendChild(tg);
+  // flag + labels
+  svg.insertAdjacentHTML('beforeend',
+   '<line x1="372" y1="300" x2="372" y2="270" stroke="#2a2416"/><path d="M372 270 h12 v8 h-12" fill="#2a2416"/>'+
+   '<text x="300" y="318" font-family="Manrope" font-size="10" fill="#4b483c">122.5 M</text>'+
+   '<text x="372" y="314" font-family="Manrope" font-size="10" fill="#4b483c">120.6 M</text>'+
+   '<text x="250" y="336" font-family="Manrope" font-size="10" fill="#4b483c">122.2 M</text>');
+})();
+
+/* Reveal + counters */
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    e.target.classList.add('in');
+    e.target.querySelectorAll('[data-count],[data-to]').forEach(el=>{
+      const to=parseFloat(el.dataset.count||el.dataset.to),dec=+(el.dataset.dec||0),t0=performance.now(),dur=1600;
+      const step=t=>{const p=Math.min(1,(t-t0)/dur),v=to*(1-Math.pow(1-p,3));el.textContent=v.toFixed(dec);if(p<1)requestAnimationFrame(step)};
+      requestAnimationFrame(step);
+    });
+    io.unobserve(e.target);
+  });
+},{threshold:.2});
+document.querySelectorAll('.rv,#chart,.speed>div').forEach(el=>io.observe(el));
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+</script>
+<script src="cookies.js" defer></script>
+</body>
+</html>

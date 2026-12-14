@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — S8ACKE</title>
+<meta name="description" content="How S8ACKE collects, uses and protects your personal information.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest:#0f2a20;--forest-2:#173a2c;--paper:#e7e0cf;--ink:#16150f;--muted:#6f6a5c;
+    --gold:#b89d68;--cream:#f1ead8;--line:rgba(22,21,15,.18);
+    --serif:'Marcellus','Times New Roman',serif;--sans:'Manrope',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--forest);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;padding:0 clamp(0px,4vw,64px)}
+  a{color:inherit}
+  .frame{max-width:1440px;margin:clamp(0px,4vw,64px) auto;background:var(--paper);overflow:clip;position:relative}
+  .label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:500}
+  .serif{font-family:var(--serif);font-weight:400;text-transform:uppercase;line-height:1.05}
+
+  nav{position:sticky;top:0;z-index:50;display:flex;align-items:stretch;background:var(--forest);color:var(--cream);height:60px}
+  nav > *{display:flex;align-items:center;padding:0 22px;border-right:1px solid rgba(241,234,216,.12);text-decoration:none}
+  nav .logo{gap:10px;font-family:var(--serif);letter-spacing:.32em;font-size:15px}
+  nav .links{flex:1;gap:28px;justify-content:center}
+  nav .links a{text-decoration:none;opacity:.85}
+  nav .links a:hover{opacity:1}
+  nav .cta{background:var(--cream);color:var(--ink);gap:10px;font-weight:600;border-right:none}
+
+  .head{padding:110px 10% 70px;border-bottom:1px solid var(--line)}
+  .head .label{color:var(--muted)}
+  .head h1{font-size:clamp(48px,7vw,104px);margin:18px 0 28px}
+  .head p{max-width:560px;font-size:16px;line-height:1.6;color:#3c392f}
+  .head .meta{display:flex;gap:48px;margin-top:44px;padding-top:18px;border-top:1px solid var(--line);flex-wrap:wrap}
+  .head .meta span{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .head .meta b{font-weight:500;font-size:15px}
+
+  .body{display:grid;grid-template-columns:260px 1fr;gap:8%;padding:80px 10% 120px}
+  aside{position:sticky;top:100px;align-self:start}
+  aside .label{color:var(--muted);display:block;margin-bottom:18px}
+  aside ol{list-style:none;border-left:1px solid var(--line)}
+  aside li a{display:block;padding:7px 0 7px 16px;font-size:13px;text-decoration:none;color:var(--muted);border-left:1px solid transparent;margin-left:-1px;transition:color .2s,border-color .2s}
+  aside li a:hover,aside li a.active{color:var(--ink);border-left-color:var(--ink)}
+
+  article{max-width:720px}
+  article section{padding:0 0 56px;margin-bottom:56px;border-bottom:1px solid var(--line);scroll-margin-top:90px}
+  article section:last-child{border-bottom:none;margin-bottom:0}
+  article .num{font-family:var(--serif);font-size:15px;color:var(--gold)}
+  article h2{font-size:clamp(26px,2.6vw,36px);margin:8px 0 22px}
+  article h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin:28px 0 10px}
+  article p,article li{font-size:15px;line-height:1.7;color:#3c392f}
+  article p+p{margin-top:14px}
+  article ul{margin:12px 0 0 18px}
+  article li{margin-bottom:6px}
+  article li::marker{color:var(--gold)}
+  table{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}
+  th,td{text-align:left;padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5;color:#3c392f}
+  th{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .note{background:rgba(184,157,104,.18);border-left:2px solid var(--gold);padding:16px 18px;margin-top:20px;font-size:14px;line-height:1.6}
+
+  footer{background:var(--forest-2);color:var(--cream);text-align:center;padding:70px 5% 40px}
+  footer .word{font-family:var(--serif);font-size:clamp(44px,7vw,96px);letter-spacing:.2em;padding-left:.2em}
+  footer .tag{font-size:12px;letter-spacing:.2em;opacity:.7;margin-top:6px}
+  footer .bar{display:flex;justify-content:space-between;align-items:center;margin-top:60px;padding-top:24px;border-top:1px solid rgba(241,234,216,.15);font-size:12px;opacity:.85;flex-wrap:wrap;gap:16px}
+  footer .bar div{display:flex;gap:28px;flex-wrap:wrap}
+  footer a{text-decoration:none}
+  footer .copy{font-size:11px;opacity:.45;margin-top:14px}
+
+  @media (max-width:900px){
+    nav .links{display:none}
+    nav .logo{flex:1}
+    .body{grid-template-columns:1fr;padding:50px 6% 80px}
+    aside{position:static}
+    .head{padding:70px 6% 50px}
+    footer .bar{justify-content:center}
+  }
+</style>
+</head>
+<body>
+<div class="frame">
+
+<nav class="label">
+  <a href="index.html" class="logo">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width=".8"><circle cx="10" cy="10" r="9"/><circle cx="10.5" cy="10.5" r="6"/><circle cx="11" cy="11" r="3"/></svg>
+    S8ACKE
+  </a>
+  <div class="links">
+    <a href="index.html#land">The Land</a>
+    <a href="index.html#green">Reading the Green</a>
+    <a href="index.html#course">The Course</a>
+    <a href="index.html#clubhouse">Clubhouse</a>
+  </div>
+  <a href="index.html" class="cta">↰ Back to the tee</a>
+</nav>
+
+<header class="head">
+  <span class="label">Legal</span>
+  <h1 class="serif">Privacy Policy</h1>
+  <p>We keep very little, and we keep it carefully. This policy explains what personal information S8ACKE collects when you visit this website or request an introduction, why we collect it, and the choices you have.</p>
+  <div class="meta">
+    <div><span>Last updated</span><b>14 December 2026</b></div>
+    <div><span>Applies to</span><b>s8acke.com</b></div>
+    <div><span>Contact</span><b><a href="mailto:privacy@s8acke.com">privacy@s8acke.com</a></b></div>
+  </div>
+</header>
+
+<div class="body">
+  <aside>
+    <span class="label">Contents</span>
+    <ol id="toc">
+      <li><a href="#who">Who we are</a></li>
+      <li><a href="#collect">Information we collect</a></li>
+      <li><a href="#use">How we use it</a></li>
+      <li><a href="#basis">Legal bases</a></li>
+      <li><a href="#cookies">Cookies</a></li>
+      <li><a href="#share">Sharing</a></li>
+      <li><a href="#transfers">International transfers</a></li>
+      <li><a href="#retention">Retention</a></li>
+      <li><a href="#security">Security</a></li>
+      <li><a href="#rights">Your rights</a></li>
+      <li><a href="#children">Children</a></li>
+      <li><a href="#changes">Changes</a></li>
+      <li><a href="#contact">Contact us</a></li>
+    </ol>
+  </aside>
+
+  <article>
+    <section id="who">
+      <span class="num">01</span>
+      <h2 class="serif">Who we are</h2>
+      <p>This website is operated by S8ACKE ("S8ACKE", "we", "us", "our"). For the purposes of data protection law, we are the controller of the personal information described in this policy.</p>
+      <p>If you have any questions about this policy or how we handle your information, you can reach us at <a href="mailto:privacy@s8acke.com">privacy@s8acke.com</a>.</p>
+    </section>
+
+    <section id="collect">
+      <span class="num">02</span>
+      <h2 class="serif">Information we collect</h2>
+      <h3>Information you give us</h3>
+      <ul>
+        <li><strong>Introduction requests and enquiries</strong> — your name, email address, phone number, and anything you choose to tell us in your message.</li>
+        <li><strong>Correspondence</strong> — records of emails or other messages you exchange with us.</li>
+        <li><strong>Visits and bookings</strong> — if you visit or stay with us, details needed to arrange that visit, such as dates and dietary or accessibility requirements you share.</li>
+      </ul>
+      <h3>Information collected automatically</h3>
+      <ul>
+        <li><strong>Device and usage data</strong> — IP address, browser type, device type, pages viewed, referring page and the date and time of your visit.</li>
+        <li><strong>Cookies and similar technologies</strong> — see section 05.</li>
+      </ul>
+      <p>We do not knowingly collect special category data (for example, health information) unless you choose to provide it, such as an accessibility requirement, in which case we use it only to accommodate you.</p>
+    </section>
+
+    <section id="use">
+      <span class="num">03</span>
+      <h2 class="serif">How we use your information</h2>
+      <ul>
+        <li>To respond to introduction requests and other enquiries.</li>
+        <li>To arrange and manage visits, dining and accommodation.</li>
+        <li>To send you news about S8ACKE, where you have asked us to.</li>
+        <li>To operate, maintain, secure and improve this website.</li>
+        <li>To comply with our legal obligations and to establish or defend legal claims.</li>
+      </ul>
+      <p>We do not sell your personal information, and we do not use it for automated decision-making that produces legal or similarly significant effects.</p>
+    </section>
+
+    <section id="basis">
+      <span class="num">04</span>
+      <h2 class="serif">Legal bases</h2>
+      <p>Where the UK GDPR or EU GDPR applies, we rely on the following legal bases:</p>
+      <table>
+        <thead><tr><th>Purpose</th><th>Legal basis</th></tr></thead>
+        <tbody>
+          <tr><td>Responding to enquiries and introduction requests</td><td>Legitimate interests; or steps taken at your request before entering into a contract</td></tr>
+          <tr><td>Arranging visits and stays</td><td>Performance of a contract</td></tr>
+          <tr><td>Newsletters and updates</td><td>Consent, which you may withdraw at any time</td></tr>
+          <tr><td>Website analytics cookies</td><td>Consent</td></tr>
+          <tr><td>Website security and essential operation</td><td>Legitimate interests</td></tr>
+          <tr><td>Record keeping required by law</td><td>Legal obligation</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="cookies">
+      <span class="num">05</span>
+      <h2 class="serif">Cookies</h2>
+      <p>Cookies are small text files placed on your device. We use them sparingly:</p>
+      <table>
+        <thead><tr><th>Type</th><th>Purpose</th><th>Consent needed</th></tr></thead>
+        <tbody>
+          <tr><td>Strictly necessary</td><td>Keep the site working and secure, and remember your cookie choices</td><td>No</td></tr>
+          <tr><td>Analytics</td><td>Help us understand how visitors use the site, in aggregate</td><td>Yes</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:16px">When you first visit, we ask for your choice. Analytics cookies stay off unless you accept them. You can change or withdraw your consent at any time through <a href="#" data-cookie-settings>Cookie Settings</a>, and you can also block or delete cookies through your browser settings. Blocking strictly necessary cookies may affect how the site works.</p>
+      <p>This site loads fonts from Google Fonts, which means your IP address is shared with Google when the page loads.</p>
+    </section>
+
+    <section id="share">
+      <span class="num">06</span>
+      <h2 class="serif">Who we share it with</h2>
+      <p>We share personal information only where needed, with:</p>
+      <ul>
+        <li><strong>Service providers</strong> who act on our instructions — website hosting, email, analytics and booking systems.</li>
+        <li><strong>Professional advisers</strong> such as lawyers, accountants and insurers, where necessary.</li>
+        <li><strong>Authorities</strong> where we are required to by law, or to protect our rights, property or safety, or those of others.</li>
+        <li><strong>A successor organisation</strong> if S8ACKE is reorganised, merged or sold, subject to this policy.</li>
+      </ul>
+    </section>
+
+    <section id="transfers">
+      <span class="num">07</span>
+      <h2 class="serif">International transfers</h2>
+      <p>Some of our service providers may process information outside the UK or European Economic Area. Where they do, we make sure appropriate safeguards are in place, such as adequacy regulations or standard contractual clauses approved by the relevant authorities.</p>
+    </section>
+
+    <section id="retention">
+      <span class="num">08</span>
+      <h2 class="serif">How long we keep it</h2>
+      <p>We keep personal information only for as long as we need it for the purposes described above:</p>
+      <ul>
+        <li>Enquiries that do not lead to a visit or membership — up to 24 months from our last contact.</li>
+        <li>Visit, booking and membership records — for the duration of the relationship and up to 6 years afterwards, for legal and accounting purposes.</li>
+        <li>Newsletter subscriptions — until you unsubscribe.</li>
+        <li>Analytics data — up to 14 months.</li>
+      </ul>
+    </section>
+
+    <section id="security">
+      <span class="num">09</span>
+      <h2 class="serif">Security</h2>
+      <p>We use appropriate technical and organisational measures to protect personal information against loss, misuse and unauthorised access, including encrypted connections (HTTPS) and restricted access to records. No method of transmission over the internet is completely secure, but we work to protect your information and review our safeguards regularly.</p>
+    </section>
+
+    <section id="rights">
+      <span class="num">10</span>
+      <h2 class="serif">Your rights</h2>
+      <p>Depending on where you live, you may have the right to:</p>
+      <ul>
+        <li>Access the personal information we hold about you.</li>
+        <li>Ask us to correct information that is inaccurate or incomplete.</li>
+        <li>Ask us to delete your information.</li>
+        <li>Restrict or object to our processing, including for direct marketing.</li>
+        <li>Receive your information in a portable format.</li>
+        <li>Withdraw consent at any time, where we rely on consent.</li>
+      </ul>
+      <p>To exercise any of these rights, email <a href="mailto:privacy@s8acke.com">privacy@s8acke.com</a>. We will respond within one month. You also have the right to complain to a data protection authority. In the UK this is the Information Commissioner's Office (<a href="https://ico.org.uk" target="_blank" rel="noopener">ico.org.uk</a>).</p>
+    </section>
+
+    <section id="children">
+      <span class="num">11</span>
+      <h2 class="serif">Children</h2>
+      <p>This website is not directed at children under 16, and we do not knowingly collect their personal information. If you believe a child has given us their information, please contact us and we will delete it.</p>
+    </section>
+
+    <section id="changes">
+      <span class="num">12</span>
+      <h2 class="serif">Changes to this policy</h2>
+      <p>We may update this policy from time to time. When we do, we will change the "last updated" date at the top of this page, and where the changes are significant we will let you know by email or a notice on the site.</p>
+    </section>
+
+    <section id="contact">
+      <span class="num">13</span>
+      <h2 class="serif">Contact us</h2>
+      <p>For any question about this policy or your personal information:</p>
+      <div class="note">
+        <strong>S8ACKE</strong><br>
+        Email: <a href="mailto:privacy@s8acke.com">privacy@s8acke.com</a><br>
+        Post: [Registered address]
+      </div>
+    </section>
+  </article>
+</div>
+
+<footer>
+  <div class="word">S8ACKE</div>
+  <div class="tag">ALL GROUND FALLS TO THE HOLLOW</div>
+  <div class="bar">
+    <span>Ashcombe Downs, Wiltshire</span>
+    <div><a href="index.html#land">The Land</a><a href="index.html#course">The Course</a><a href="index.html#clubhouse">Clubhouse</a><a href="privacy.html">Privacy Policy</a><a href="#" data-cookie-settings>Cookie Settings</a></div>
+    <a href="#">Back to top ↑</a>
+  </div>
+  <div class="copy">© 2026 S8ACKE. All rights reserved.</div>
+</footer>
+</div>
+
+<script>
+  const links=[...document.querySelectorAll('#toc a')];
+  const io=new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(e.isIntersecting){
+        links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id));
+      }
+    });
+  },{rootMargin:'-30% 0px -60% 0px'});
+  document.querySelectorAll('article section').forEach(s=>io.observe(s));
+</script>
+<script src="cookies.js" defer></script>
+</body>
+</html>
